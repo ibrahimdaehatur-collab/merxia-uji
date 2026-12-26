@@ -65,7 +65,7 @@ function reset(){for(const k of ['q','city','currency','statusFilter'])$(k).valu
 for(const k of ['q','city','currency','statusFilter'])$(k).oninput=()=>render()
 $('reset').onclick=reset;$('all').onchange=()=>{chosen.clear();if($('all').checked)filtered.forEach(d=>chosen.add(d));render(false)}
 $('compare').onclick=()=>{$('total').textContent=Array.from(counted().total,([c,r])=>rincian375(c,r)).join('\n')}
-$('copy').onclick=async()=>{const text=pack([...chosen]);try{broker375(text);await navigator.clipboard.writeText(text);$('total').textContent='Tersalin. Di Beranda Pemilik pilih Periksa harga broker.'}catch(e){$('manual').hidden=false;$('manual').value=text;$('manual').select();$('total').textContent='Salin teks terpilih secara manual.'}}
+$('copy').onclick=async()=>{const text=pack([...chosen]);broker375(text);$('manual').hidden=false;$('manual').value=text;$('manual').select();try{await navigator.clipboard.writeText(text);$('total').textContent='Di Beranda Pemilik pilih Periksa harga broker. Jika tempel gagal, salin teks di bawah dengan ⌘C atau Ctrl+C.'}catch(e){$('manual').hidden=false;$('manual').value=text;$('manual').select();$('total').textContent='Salin teks terpilih secara manual.'}}
 const read=()=>Object.fromEntries(['hotel','city','cur','k','n','b','j','biaya','jalur'].map(k=>[k,get(k).type==='number'?get(k).valueAsNumber:get(k).value.trim()]))
 function refresh(){
  confirmMode='';$('warning').hidden=true;$('save').textContent='Simpan draf';$('cancel').textContent='Tutup';$('lock').hidden=!active||!!active.lock
