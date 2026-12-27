@@ -2,16 +2,27 @@
 <style>
 *{box-sizing:border-box;font-variant-numeric:tabular-nums}body{margin:0;font:14px/1.45 system-ui;color:#202328;background:#fff;display:flex}nav{background:#f7f8f9;border-right:1px solid #dedfe2;width:196px;flex:none;min-height:100vh;padding:20px 12px}nav b{letter-spacing:.12em;padding:10px}nav a,nav span{display:block;padding:9px;margin-top:12px}nav span{background:#e9eaec;border-radius:5px}a{color:inherit}main{min-width:0;flex:1}header,section,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{border-bottom:1px solid #ddd;padding:12px 20px}article{padding:16px 20px}input,select,button{font:inherit;font-variant-numeric:tabular-nums;color:inherit;background:white;border:1px solid #d1d4d8;border-radius:5px;min-height:34px;padding:5px 9px;max-width:100%}button{font-weight:500;cursor:pointer}button:hover{background:#edeff1}button.dark{background:#272a2e;color:white}input[type=search]{flex:1;min-width:130px}h1,h2{font-size:19px;margin:0}p,small,time{color:#545a62}p{margin:5px 0 14px}section{margin:12px 0}#grid{overflow:auto;max-height:calc(100dvh - 255px);min-height:220px;border:1px solid #dedfe2;border-radius:6px}table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}th,td{text-align:right;padding:7px 10px;border-bottom:1px solid #e6e7e9;white-space:nowrap}th{position:sticky;top:0;background:#f5f6f7;font-weight:600;z-index:1}td:nth-child(2),th:nth-child(2){text-align:left;min-width:172px;max-width:290px;white-space:normal;overflow-wrap:anywhere}td button{border:none;padding:0;text-align:left;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}tr:hover{background:#fafafa}input[type=checkbox]{width:17px;min-height:17px;accent-color:#35383d}em{font-style:normal;padding:3px 6px;border-radius:4px;background:#eee}em.neg,#warning{color:#93261c;background:#fcebea}em.zero{color:#714800;background:#fff2cd}em.lock{color:#17573a;background:#e4f4eb}dialog{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(460px,100%);max-width:100%;padding:20px;border:none;border-left:1px solid #ccc}dialog::backdrop{background:#18191a33}form{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}form label input,form select{width:100%;display:block;margin-top:4px}.all,footer{grid-column:1/-1}footer{position:sticky;bottom:0;padding:12px 0;background:white;border-top:1px solid #ddd}output{white-space:pre-line;font-weight:500}#total{margin-left:auto}button:disabled{opacity:.5;cursor:default}[hidden]{display:none!important}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #2863b6}
 @media(max-width:760px){nav{position:fixed;top:66px;bottom:0;z-index:3;min-height:0}article,header{padding:10px}input,select,button,td button{min-height:44px;font-size:16px}time{display:none}#grid{max-height:60dvh}input[type=checkbox]{width:22px;height:22px}}
-summary{cursor:pointer;font-weight:500;padding:9px 0}#fx{margin:8px 0}#total{width:100%;font-weight:400;line-height:1.8;overflow-wrap:anywhere}#grid{min-height:0}#warning{padding:8px}#fx label{display:grid;gap:4px}section label{min-width:0}#manual{font-size:16px}textarea{max-width:100%}#move label{min-width:0}#move input{max-width:100%}#move p{max-width:74ch}#transfer{font-weight:600}@media(max-width:760px){#move label{display:grid;gap:6px;width:100%}#total{font-size:14px}#grid{max-height:55vh}nav{overflow:auto}} </style>
+summary{cursor:pointer;font-weight:500;padding:9px 0}#fx{margin:8px 0}#total{width:100%;font-weight:400;line-height:1.8;overflow-wrap:anywhere}#grid{min-height:0}#warning{padding:8px}#fx label{display:grid;gap:4px}section label{min-width:0}#manual{font-size:16px}textarea{max-width:100%}form input,form select{min-width:0}input[readonly]{background:#f1f2f3}#move label{min-width:0}#move input{max-width:100%}#move p{max-width:74ch}#transfer{font-weight:600}@media(max-width:760px){#move label{display:grid;gap:6px;width:100%}#total{font-size:14px}#grid{max-height:55vh}nav{overflow:auto}} </style>
 <nav id=side><b>MERXIA</b><span>Perbandingan hotel</span><a id=book hidden target=_blank rel=noreferrer>Buka Google Sheets ↗</a><p id=note>Gunakan tautan khusus untuk membuka buku latihan.</p></nav>
-<main><header><button id=menu aria-controls=side>Menu</button><input id=q type=search aria-label="Cari hotel atau kota" placeholder="Cari hotel atau kota"><time id=day></time><button class=dark id=add>+ Harga</button></header>
-<article><h1>Perbandingan hotel</h1><p>Latihan 38.0 · Data contoh dan perubahan hanya selama halaman terbuka. Tanpa sinkronisasi ke Sheets.</p>
+<main><header><button id=menu aria-controls=side>Menu</button><input id=q type=search aria-label="Cari hotel, kota, grup atau tipe" placeholder="Cari hotel, kota, grup atau tipe"><time id=day></time><button class=dark id=add>+ Harga</button></header>
+<article><h1>Perbandingan hotel</h1><p>Latihan 38.1 · Data contoh dan perubahan hanya selama halaman terbuka. Tanpa sinkronisasi ke Sheets.</p>
 <section><select id=city aria-label=Kota><option value="">Semua kota</option><option>Makkah</option><option>Madinah</option></select><select id=currency aria-label="Mata uang"><option value="">Semua mata uang</option><option>SAR</option><option>IDR</option><option>USD</option></select><select id=statusFilter aria-label=Status><option value="">Semua status</option><option>Draf</option><option>Terkunci</option><option>Rugi</option><option>Impas</option></select><button id=reset>Atur ulang filter</button><small id=count></small></section>
 <details id=fx><summary>Kurs simulasi dan contoh grup 80 jamaah</summary><section><label>Tanggal kurs <input type=date id=fxdate></label><label>IDR per SAR <input id=idr size=10 inputmode=decimal placeholder="Tanpa ribuan"></label><label>SAR per USD <input id=usd size=9 inputmode=decimal></label><button id=clearfx>Kosongkan kurs</button><button id=example>Tambah contoh 80 jamaah</button></section><small>Isi ketiganya untuk konversi. Gunakan kurs yang sudah diperiksa. Hasil adalah tiga tampilan nilai yang sama.</small></details><details id=move><summary>Pindahkan draf latihan</summary><p>Pilih baris, lalu unduh. Untuk melanjutkan di perangkat lain, buka file latihan itu di sini. Baris yang sama dilewati. Kurs aktif diganti sesuai file. File berisi harga internal tanpa enkripsi, gunakan hanya data fiktif.</p><section><button id=download>Unduh pilihan</button><label>Buka file latihan <input type=file accept=".json,application/json" id=upload></label></section><p role=alert id=transfer></p></details><div id=grid><table><thead><tr><th><input type=checkbox id=all aria-label="Pilih semua hasil"></th><th>Hotel / kota</th><th>Kamar × malam</th><th>Harga kamar</th><th>Total travel</th><th>Titipan</th><th>Hasil bersih</th><th>Status</th></tr></thead><tbody id=rows></tbody></table><p hidden id=empty>Tidak ada hasil. Ubah filter atau tambah harga.</p></div>
 <section><button id=compare>Hitung pilihan</button><button id=copy>Salin ke MERXIA</button><output id=total aria-live=polite></output></section><textarea hidden readonly id=manual aria-label="Salinan manual" style="width:100%"></textarea><small>Hasil bersih = selisih harga × kamar × malam − biaya internal. Titipan bukan pendapatan. Jumlahkan hanya layanan yang digunakan bersama. Harga per kamar per malam. Klik nama hotel untuk melihat rincian atau mengubah draf.</small></article></main>
-<dialog id=drawer aria-labelledby=title><form id=form><h2 id=title class=all></h2><label class=all>Nama hotel<input name=hotel required maxlength=150 pattern=".*\S.*"></label><label>Kota<select name=city><option>Makkah</option><option>Madinah</option></select></label><label>Mata uang<select name=cur><option>SAR</option><option>IDR</option><option>USD</option></select></label><label>Kamar<input name=k type=number required min=1 max=10000></label><label>Malam<input name=n type=number required min=1 max=365></label><label>Harga kamar / malam<input name=b type=number required min=0 max=10000000 step=.01></label><label>Harga travel / malam<input name=j type=number required min=0 max=10000000 step=.01></label><label>Jalur kamar<select name=jalur><option value=langsung>Bayar langsung</option><option value=titipan>Via broker</option></select></label><label>Biaya internal total<input name=biaya type=number min=0 max=10000000 required step=.01 value=0></label><output id=preview class=all></output><div id=warning class=all hidden></div><footer><button type=button id=cancel>Tutup</button><button id=lock type=button>Kunci</button><button id=save class=dark>Simpan draf</button></footer></form></dialog>
+<dialog id=drawer aria-labelledby=title><form id=form><h2 id=title class=all></h2><label class=all>Nama hotel<input name=hotel required maxlength=150 pattern=".*\S.*"></label><label>Kota<select name=city><option>Makkah</option><option>Madinah</option></select></label><label>Mata uang<select name=cur><option>SAR</option><option>IDR</option><option>USD</option></select></label><label>Kode grup latihan<input name=group maxlength=48 placeholder="Contoh G-01"></label><label>Tipe kamar<select name=room><option value="">Belum pasti</option><option>SGL</option><option>DBL</option><option>TRP</option><option>QUAD</option></select></label><label>Check-in<input name=start type=date></label><label>Check-out<input name=end type=date></label><small class=all>Isi kedua tanggal untuk menghitung malam otomatis. Tanpa tanggal, pemeriksaan jadwal terbatas.</small><label>Kamar<input name=k type=number required min=1 max=10000></label><label>Malam<input name=n type=number required min=1 max=365></label><label>Harga kamar / malam<input name=b type=number required min=0 max=10000000 step=.01></label><label>Harga travel / malam<input name=j type=number required min=0 max=10000000 step=.01></label><label>Jalur kamar<select name=jalur><option value=langsung>Bayar langsung</option><option value=titipan>Via broker</option></select></label><label>Biaya internal total<input name=biaya type=number min=0 max=10000000 required step=.01 value=0></label><output id=preview class=all></output><div id=warning class=all hidden></div><footer><button type=button id=cancel>Tutup</button><button id=lock type=button>Kunci</button><button id=save class=dark>Simpan draf</button></footer></form></dialog>
 <script>
 'use strict'
+function stay381(d){
+ const {start='',end='',room='',group=''}=d
+ if(![start,end,room,group].every(x=>typeof x==='string')||!['','DBL','TRP','QUAD','SGL'].includes(room)||group.length>48||/[\x00-\x1f]/.test(group))throw Error('Periksa tipe kamar dan kode grup.')
+ if(!start&&!end)return 0
+ const day=x=>/^\d{4}-\d\d-\d\d$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x
+ if(!day(start)||!day(end))throw Error('Lengkapi kedua tanggal inap dengan benar.')
+ const nights=(Date.parse(end)-Date.parse(start))/86400000
+ if(nights<1||nights>365)throw Error('Check-out harus sesudah check-in, maksimal 365 malam.')
+ return nights
+}
+function norm381(s){return (s||'').normalize('NFKC').toLowerCase().replace(/[\s\u200b-\u200d\ufeff]+/gu,' ').trim()}
 function broker375(raw){
  if(typeof raw!=='string'||raw.length>40000)throw Error('Maksimal 60 baris dan 40.000 karakter.')
  let a
@@ -25,14 +36,20 @@ function broker375(raw){
    if(typeof v!=='number'||v<0||v>10000000||!/^\d+(\.\d{1,2})?$/.test(String(v))||(d.cur==='IDR'&&!Number.isInteger(v)))err()
    const [u,f='']=String(v).split('.');return BigInt(u)*100n+BigInt(f.padEnd(2,'0'))
   }
+  const nights=stay381(d)
+  if(nights&&nights!==d.n)throw Error('Jumlah malam berbeda dari tanggal pada baris '+(i+1)+'.')
   const key=key38(d)
   if(seen.has(key))throw Error('Duplikat baris '+seen.get(key)+' dan '+(i+1)+'. Periksa hotel dan harga sebelum menjumlahkan.')
+  if(nights){
+   const clash=items.findIndex(x=>x.start&&norm381(x.group)===norm381(d.group)&&norm381(x.hotel)===norm381(d.hotel)&&d.city===x.city&&(!x.room||!d.room||x.room===d.room)&&x.start<d.end&&d.start<x.end)
+   if(clash>=0)throw Error('Jadwal bertumpuk di baris '+(clash+1)+' dan '+(i+1)+'. Pilih satu harga atau periksa grup dan tipe kamar.')
+  }
   seen.set(key,i+1)
   const q=BigInt(d.k*d.n),dasar=cents(d.b)*q,jual=cents(d.j)*q,biaya=cents(d.biaya),jasa=jual-dasar
   const row={dasar,jual,titipan:d.jalur==='titipan'?dasar:0n,jasa,biaya,hasil:jasa-biaya}
   const t=total.get(d.cur)||{}
   for(const k of Object.keys(row))t[k]=(t[k]||0n)+row[k]
-  total.set(d.cur,t);items.push({hotel:d.hotel,city:d.city,cur:d.cur,k:d.k,n:d.n,jalur:d.jalur,...row})
+  total.set(d.cur,t);items.push({start:d.start,end:d.end,room:d.room,group:d.group,hotel:d.hotel,city:d.city,cur:d.cur,k:d.k,n:d.n,jalur:d.jalur,...row})
  }
  return {items,total}
 }
@@ -40,12 +57,13 @@ function fmt375(c,v){const u=v<0n?-v:v;return c+' '+(v<0n?'-':'')+(u/100n).toLoc
 function rincian375(c,r){return ['Harga kamar '+fmt375(c,r.dasar),'Titipan '+fmt375(c,r.titipan),'Selisih kotor '+fmt375(c,r.jasa),'Biaya internal '+fmt375(c,r.biaya),'Hasil bersih '+fmt375(c,r.hasil)].join(' · ')}
 function key38(d){
  const norm=x=>x.normalize('NFKC').toLowerCase().replace(/[\s\u200b-\u200d\ufeff]+/gu,' ').trim()
- return JSON.stringify([norm(d.hotel),d.city,d.k,d.n,d.cur,d.b,d.j,d.biaya,d.jalur])
+ return JSON.stringify([norm(d.hotel),norm381(d.group),d.room||"",d.start||"",d.end||"",d.city,d.k,d.n,d.cur,d.b,d.j,d.biaya,d.jalur])
 }
 function analysis38(raw){
  const {items,total}=broker375(raw),fx=JSON.parse(raw).fx
  const pct=(v,d)=>d===0n?'—':String(Number(round38(v*10000n,d))/100).replace('.',',')+'%'
  const lines=[],cities=new Map()
+ if(items.some(d=>!d.start||!d.room||!norm381(d.group)))lines.push('Data grup, tanggal atau tipe kamar belum lengkap. Pemeriksaan jadwal terbatas.')
  for(const x of items){
   const key=x.city+' '+x.cur,t=cities.get(key)||{km:0,jual:0n,hasil:0n}
   t.km+=x.k*x.n;t.jual+=x.jual;t.hasil+=x.hasil;cities.set(key,t)
@@ -92,11 +110,11 @@ function selection(){
 function render(clear=true){
  if(clear)chosen.clear()
  const q=$('q').value.toLowerCase().trim(),s=$('statusFilter').value
- filtered=data.filter(d=>(d.hotel+' '+d.city).toLowerCase().includes(q)&&(!$('city').value||d.city===$('city').value)&&(!$('currency').value||d.cur===$('currency').value)&&(!s||s===state(d)||(s==='Rugi'&&calc(d)[2]<0)||(s==='Impas'&&calc(d)[2]===0n)))
+ filtered=data.filter(d=>([d.hotel,d.city,d.group,d.room].join(' ')).toLowerCase().includes(q)&&(!$('city').value||d.city===$('city').value)&&(!$('currency').value||d.cur===$('currency').value)&&(!s||s===state(d)||(s==='Rugi'&&calc(d)[2]<0)||(s==='Impas'&&calc(d)[2]===0n)))
  $('rows').replaceChildren()
  for(const d of filtered){
  const tr=$('rows').insertRow(),cb=el('input');cb.type='checkbox';cb.checked=chosen.has(d);cb.setAttribute('aria-label','Pilih '+d.hotel);cb.onchange=()=>{if(cb.checked)chosen.add(d);else chosen.delete(d);selection()};tr.insertCell().append(cb)
- const link=el('button');link.textContent=d.hotel;link.onclick=()=>edit(d);const name=tr.insertCell(),city=el('small');city.textContent=d.city;name.append(link,el('br'),city)
+ const link=el('button');link.textContent=d.hotel;link.onclick=()=>edit(d);const name=tr.insertCell(),city=el('small');city.textContent=[d.city,d.group,d.room,d.start,d.end].filter(Boolean).join(' · ');name.append(link,el('br'),city)
  tr.insertCell().textContent=d.k+' × '+d.n
  const values=calc(d);for(const x of [values[0],values[1],one(d).titipan,values[2]])tr.insertCell().textContent=money(d.cur,x)
  const badge=el('em');badge.className=values[2]<0?'neg':values[2]===0n?'zero':d.lock?'lock':'';badge.textContent=state(d)+(values[2]<0?' · Rugi':values[2]===0n?' · Impas':'');tr.insertCell().append(badge)
@@ -114,8 +132,8 @@ function parse38(text){
  const parsed=JSON.parse(text)
  analysis38(text)
  const safe=parsed.baris.map(d=>{
-  const {hotel,city,cur,k,n,b,j,biaya,jalur}=d
-  return {hotel,city,cur,k,n,b,j,biaya,jalur,lock:d.lock===true}
+  const {hotel,city,cur,k,n,b,j,biaya,jalur,start,end,room,group}=d
+  return {hotel,city,cur,k,n,b,j,biaya,jalur,start,end,room,group,lock:d.lock===true}
  })
  return {safe,fx:parsed.fx}
 }
@@ -152,21 +170,23 @@ $('copy').onclick=async()=>{const text=show38();if(!text)return;$('manual').hidd
 for(const k of ['fxdate','idr','usd'])$(k).oninput=selection
 $('clearfx').onclick=()=>{for(const k of ['fxdate','idr','usd'])$(k).value='';selection()}
 $('example').onclick=()=>{
- const contoh=[[20,3,550],[12,2,545],[8,2,440],[20,3,580]].map(([k,n,b],i)=>({hotel:'Contoh grup '+(i+1),city:i?'Makkah':'Madinah',k,n,b,j:b+20,cur:'SAR',biaya:i?0:900,jalur:'langsung'}))
+ const contoh=[[20,3,550],[12,2,545],[8,2,440],[20,3,580]].map(([k,n,b],i)=>({group:'SIM-80',room:'QUAD',start:['2027-07-25','2027-07-28','2027-07-28','2027-07-30'][i],end:['2027-07-28','2027-07-30','2027-07-30','2027-08-02'][i],hotel:'Contoh grup '+(i+1),city:i?'Makkah':'Madinah',k,n,b,j:b+20,cur:'SAR',biaya:i?0:900,jalur:'langsung'}))
  reset()
  for(const d of contoh){let row=data.find(x=>key38(x)===key38(d));if(!row){row=d;data.push(row)}chosen.add(row)}
  render(false);show38()
 }
-const read=()=>Object.fromEntries(['hotel','city','cur','k','n','b','j','biaya','jalur'].map(k=>[k,get(k).type==='number'?get(k).valueAsNumber:get(k).value.trim()]))
+const read=()=>Object.fromEntries(['hotel','city','cur','k','n','b','j','biaya','jalur','start','end','room','group'].map(k=>[k,get(k).type==='number'?get(k).valueAsNumber:get(k).value.trim()]))
 function refresh(){
  confirmMode='';$('warning').hidden=true;$('save').textContent='Simpan draf';$('cancel').textContent='Tutup';$('lock').hidden=!active||!!active.lock
  const d=read();for(const k of ['b','j','biaya'])get(k).step=d.cur==='IDR'?'1':'0.01'
- try{const r=one(d);$('preview').textContent=rincian375(d.cur,r);$('save').disabled=$('lock').disabled=false}
- catch(e){$('preview').textContent=e.message;$('save').disabled=$('lock').disabled=true}
+ get('n').readOnly=!!(d.start||d.end)
+ try{const nights=stay381(d);if(nights){get('n').value=nights;d.n=nights}
+ const r=one(d);$('preview').textContent=rincian375(d.cur,r);$('save').disabled=$('lock').disabled=false}
+ catch(e){if(get('n').readOnly){try{stay381(d)}catch{get('n').value=''}}$('preview').textContent=e.message;$('save').disabled=$('lock').disabled=true}
 }
 function edit(d){
  active=d;const locked=!!d?.lock;$('title').textContent=locked?'Terkunci, hanya bisa dibaca':d?'Ubah harga':'Tambah harga'
- form.reset();for(const e of form.querySelectorAll('input,select')){e.disabled=locked;if(d)e.value=d[e.name]}
+ form.reset();for(const e of form.querySelectorAll('input,select')){e.disabled=locked;if(d)e.value=d[e.name]??''}
  $('save').hidden=locked;refresh();panel.showModal()
 }
 $('add').onclick=()=>edit(null);form.oninput=refresh
